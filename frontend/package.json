@@ -5,20 +5,29 @@
     "build": "react-scripts build",
     "start": "react-scripts start",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prettier": "prettier --check .",
+    "prettier:fix": "prettier --write ."
   },
   "devDependencies": {
     "@types/node": "^14.14.41",
     "@types/react": "^17.0.5",
     "@types/react-dom": "^17.0.5",
+    "eslint": "^9.36.0",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "prettier": "^3.6.2",
     "react-scripts": "^5.0.1",
-    "typescript": "^4.3.2"
+    "typescript": "^4.3.2",
+    "typescript-eslint": "^8.44.1"
   },
   "dependencies": {
     "@typescript-eslint/eslint-plugin": "^8.44.1",
     "@typescript-eslint/parser": "^8.44.1",
-    "eslint": "^9.36.0",
     "react": "^17.0.2",
     "react-dom": "^17.0.2"
   },
