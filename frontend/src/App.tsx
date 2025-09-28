@@ -4,6 +4,7 @@ import NoteList from './components/NoteList';
 import Instructions from './components/Instructions';
 import { getAllNotes, addNote } from './services/noteService';
 import { Note } from './types/Note';
+import DateDisplay from './components/DateDisplay';
 
 const App: React.FC = () => {
   const [notes, setNotes] = useState<Note[]>([]);
@@ -25,6 +26,7 @@ const App: React.FC = () => {
     <div className="App">
       <h1>TODO Notes Application</h1>
       <Instructions />     {/* used to show instructions on startup */}
+      <DateDisplay />
       <AddNote onAdd={handleAddNote} />
       <NoteList notes={notes} />
     </div>
