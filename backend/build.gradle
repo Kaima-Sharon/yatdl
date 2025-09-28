@@ -1,19 +1,46 @@
 plugins {
     id 'java'
     id 'org.springframework.boot' version '3.1.3'
-    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'io.spring.dependency-management' version '1.1.7' // latest release
     id 'jacoco'
+    id 'checkstyle'
 
+}
+
+checkstyle {
+    toolVersion = '10.12.0' // latest stable
+    configFile = rootProject.file('src/config/checkstyle/checkstyle.xml')
+    configProperties = [
+        "checkstyle.suppressions.file": rootProject.file("src/config/checkstyle/suppressions.xml").absolutePath
+    ]
 }
 
 group = 'com.example.cis4900.spring'
 version = '1.0'
-archivesBaseName="notes-app"
+// archivesBaseName="notes-app"
+base {
+     archivesName = "notes-app"
+}
+
+tasks.withType(Checkstyle).configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    ignoreFailures = false
+    reports {
+        xml.required = false
+        html.required = true
+    }
+}
+tasks.named('check') {
+    dependsOn 'checkstyleMain', 'checkstyleTest'
+}
+
 
 
 repositories {
     mavenCentral()
-    jcenter()
+   // jcenter() - jcenter() has shut down
 }
 
 jacoco {
@@ -25,7 +52,7 @@ dependencies {
     runtimeOnly 'mysql:mysql-connector-java:8.0.11'
     runtimeOnly 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
 
-   testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.mockito:mockito-core:3.11.2' // Adding Mockito dependency for testing
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1' // Adding JUnit 5 dependency for testing
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1' // Adding JUnit 5 engine for testing
@@ -44,7 +71,3 @@ test {
      }
 
  }
-
-
-
-
