@@ -27,7 +27,7 @@ public class NotesController {
     }
 
     @PostMapping("/add")
-    private @ResponseBody String addNote(@RequestBody Note newNote) {
+    private @ResponseBody Note addNote(@RequestBody Note newNote) {
         return notesService.addNote(newNote);
     }
 
@@ -37,7 +37,7 @@ public class NotesController {
     }
 
     @PutMapping("/update")
-    private @ResponseBody String updateNote(@RequestBody Note updatedNote) {
+    private @ResponseBody Note updateNote(@RequestBody Note updatedNote) {
         return notesService.updateNote(updatedNote);
     }
 

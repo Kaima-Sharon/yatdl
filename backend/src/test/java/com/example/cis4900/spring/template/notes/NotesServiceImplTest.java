@@ -35,7 +35,7 @@ public class NotesServiceImplTest {
         Note newNote = new Note();
         when(notesDao.save(newNote)).thenReturn(newNote);
 
-        String result = notesService.addNote(newNote);
+        Note result = notesService.addNote(newNote);
 
         assertEquals("Saved", result);
         verify(notesDao, times(1)).save(newNote);
@@ -58,7 +58,7 @@ public class NotesServiceImplTest {
         Note updatedNote = new Note();
         when(notesDao.save(updatedNote)).thenReturn(updatedNote);
 
-        String result = notesService.updateNote(updatedNote);
+        Note result = notesService.updateNote(updatedNote);
 
         assertEquals("Updated", result);
         verify(notesDao, times(1)).save(updatedNote);

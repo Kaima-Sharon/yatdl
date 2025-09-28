@@ -12,28 +12,27 @@ public class NotesServiceImpl implements NotesService {
     private NotesDao notesDao;
 
     @Override
-    public String addNote(Note newNote) {
-        try {
-            notesDao.save(newNote);
-        } catch (Exception exception) {
-            return exception.getMessage();
-        }
-        return "Saved";
+    public Note addNote(Note newNote) {
+    try {
+        return notesDao.save(newNote); // returns the saved Note object
+    } catch (Exception exception) {
+        exception.printStackTrace();
+        return null; // or handle differently
     }
-
+}
     @Override
     public Note getNote(Integer id) {
         return notesDao.findById(id).get();
     }
 
     @Override
-    public String updateNote(Note updatedNote) {
+    public Note updateNote(Note updatedNote) {
         try {
             notesDao.save(updatedNote);
         } catch (Exception exception) {
-            return exception.getMessage();
+            exception.printStackTrace();
         }
-        return "Updated";
+        return null;
     }
 
     @Override
