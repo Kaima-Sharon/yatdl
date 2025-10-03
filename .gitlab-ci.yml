@@ -14,9 +14,15 @@ lint_frontend:
     - cd frontend
     - npm ci
   script:
-    - npx eslint src --max-warnings=0 -f checkstyle -o eslint-report.xml
+    # Run ESLint; capture exit code, but ALWAYS write a report so artifacts exist.
+    - >
+      npx eslint src --max-warnings=0 -f checkstyle -o eslint-report.xml
+      || ESLINT_STATUS=$?
+    - test -f eslint-report.xml || echo "<checkstyle></checkstyle>" > eslint-report.xml
+    - exit ${ESLINT_STATUS:-0}
   artifacts:
     when: always
+    if-no-files-found: warn         # don't fail job just for missing files
     paths:
       - frontend/eslint-report.xml
   cache:
@@ -37,11 +43,18 @@ lint_backend:
     - cd backend
     - chmod +x gradlew || true
   script:
-    - ./gradlew checkstyleMain
+    # Ensure reports are generated; capture exit status; ensure a file exists for artifacts.
+    - ./gradlew --no-daemon checkstyleMain || CHECKSTYLE_STATUS=$?
+    - ls -R build/reports || true
+    - test -d build/reports/checkstyle || mkdir -p build/reports/checkstyle
+    - test -f build/reports/checkstyle/main.xml || echo "<checkstyle></checkstyle>" > build/reports/checkstyle/main.xml
+    - exit ${CHECKSTYLE_STATUS:-0}
   artifacts:
     when: always
+    if-no-files-found: warn
     paths:
-      - backend/build/reports/checkstyle/
+      - backend/build/reports/checkstyle/*.xml
+      - backend/build/reports/checkstyle/*.html
   cache:
     key: backend-gradle-cache
     paths:
