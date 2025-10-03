@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(path = "/api/notes")
 public class NotesController {
     private NotesService notesService;
-
     @Autowired
     NotesController(NotesService notesService) {
         this.notesService = notesService;

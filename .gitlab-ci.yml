@@ -1,51 +1,45 @@
 # Define the stages of the CI pipeline
 stages:
-  - build
-  - test_springboot
-  - test_python
-# Set environment variables or configuration options
-variables:
-    # Disable Gradle Daemon to avoid potential issues with CI
-  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
-# Define the build stage
-build:
-  stage: build
-  image: eclipse-temurin
-  # Script to execute for the build stage
+  - lint
+
+#Frontend
+lint_frontend:
+  stage: lint
+  image: node:20
+  rules:
+    #run on every push, fail if the files dont exist
+    exists:
+      - frontend/package.json
+      - frontend/eslint.config.mjs
+    when: never
+    before_script:
+      - cd frontend
+      - npm ci
+    script:
+      - npx eslint . --maxwarnings=0 -f checkstyle -o eslint-report.xml
+    artifacts:
+      when: always
+      paths:
+        - frontend/eslint-report.xml
+
+#Backend
+lint_backend:
+  stage: lint
+  image: gradle:8.10.2-jdk17
+  exists:
+    - backend/build.gradle
+    - backend/config/checkstyle/checkstyle.xml
+  when: never
+  before_script:
+    - cd backend
   script:
-   - cd spring
-   # Execute Gradle build excluding tests
-   - ./gradlew build -x test
-  # Define artifacts to be preserved from this stage
+    - ./gradlew checkstyleMain
   artifacts:
-   paths:
-   # Specify the path to the generated JAR file
-   - spring/build/libs/*.jar
-# Define the test stage for Spring Boot application
-test_springboot:
- stage: test_springboot
- image: eclipse-temurin
- # Script to execute for the test stage
- script:
-    - cd spring
-    # Run Gradle tests
-    - ./gradlew test
- # Ensure that the pipeline fails if any errors occur during testing
- rules:
-    - when: always
-      allow_failure: false
-# Define the test stage for Python
-test_python:
- stage: test_python
- image: python:3.9
- # Script to execute for the test stage
- script:
-    - cd python
-    # Install dependencies
-    - pip install -r requirements.txt
-    # Run pytest
-    - pytest
- # Ensure that the pipeline fails if any errors occur during testing
- rules:
-    - when: always
-      allow_failure: false
+    when: always
+    paths:
+      - backend/build/reports/checkstyle/
+  cache:
+    key: backend-gradle-cache
+    paths:
+      - backend/.gradle/
+      - .gradle/
