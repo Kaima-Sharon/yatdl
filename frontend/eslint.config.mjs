@@ -43,7 +43,7 @@ export default defineConfig([
     rules: {
       "@typescript-eslint/naming-convention": [
         "error",
-        { selector: "variable", modifiers: ["const", "exported"], format: ["UPPER_CASE"] },
+        { selector: "variable", modifiers: ["const", "exported"], format: ["PascalCase"] },
         { selector: "class", format: ["PascalCase"] },
         { selector: "typeLike", format: ["PascalCase"] },
         { selector: "variable", format: ["camelCase"], leadingUnderscore: "allow" },

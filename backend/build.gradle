@@ -15,6 +15,11 @@ checkstyle {
     ]
 }
 
+tasks.withType(Checkstyle).configureEach {
+  ignoreFailures = false
+  showViolations = true
+}
+
 group = 'com.example.cis4900.spring'
 version = '1.0'
 // archivesBaseName="notes-app"

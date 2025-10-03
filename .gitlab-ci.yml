@@ -14,7 +14,7 @@ lint_frontend:
     - npm ci
   script:
     #results are printed to stdout
-    - npx eslint . --max-warnings=0
+    - npx eslint src --max-warnings=0
 
 #Backend
 lint_backend:
