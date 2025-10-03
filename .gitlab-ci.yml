@@ -1,7 +1,7 @@
 stages:
   - lint
 
-# ---------- FRONTEND: ESLint (lint only src/) ----------
+#Frontend
 lint_frontend:
   stage: lint
   image: node:20
@@ -9,28 +9,14 @@ lint_frontend:
     - exists:
         - frontend/package.json
         - frontend/eslint.config.mjs
-    - when: never
   before_script:
     - cd frontend
     - npm ci
   script:
-    # Run ESLint; capture exit code, but ALWAYS write a report so artifacts exist.
-    - >
-      npx eslint src --max-warnings=0 -f checkstyle -o eslint-report.xml
-      || ESLINT_STATUS=$?
-    - test -f eslint-report.xml || echo "<checkstyle></checkstyle>" > eslint-report.xml
-    - exit ${ESLINT_STATUS:-0}
-  artifacts:
-    when: always
-    if-no-files-found: warn         # don't fail job just for missing files
-    paths:
-      - frontend/eslint-report.xml
-  cache:
-    key: frontend-node-modules
-    paths:
-      - frontend/node_modules/
+    #results are printed to stdout
+    - npx eslint . --max-warnings=0
 
-# ---------- BACKEND: Checkstyle ----------
+#Backend
 lint_backend:
   stage: lint
   image: gradle:8.10.2-jdk17
@@ -38,25 +24,9 @@ lint_backend:
     - exists:
         - backend/build.gradle
         - backend/config/checkstyle/checkstyle.xml
-    - when: never
   before_script:
     - cd backend
     - chmod +x gradlew || true
   script:
-    # Ensure reports are generated; capture exit status; ensure a file exists for artifacts.
-    - ./gradlew --no-daemon checkstyleMain || CHECKSTYLE_STATUS=$?
-    - ls -R build/reports || true
-    - test -d build/reports/checkstyle || mkdir -p build/reports/checkstyle
-    - test -f build/reports/checkstyle/main.xml || echo "<checkstyle></checkstyle>" > build/reports/checkstyle/main.xml
-    - exit ${CHECKSTYLE_STATUS:-0}
-  artifacts:
-    when: always
-    if-no-files-found: warn
-    paths:
-      - backend/build/reports/checkstyle/*.xml
-      - backend/build/reports/checkstyle/*.html
-  cache:
-    key: backend-gradle-cache
-    paths:
-      - backend/.gradle/
-      - .gradle/
+    #show violations in log output
+    - ./gradlew --no-daemon checkstyleMain
