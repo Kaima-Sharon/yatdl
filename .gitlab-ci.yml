@@ -1,37 +1,41 @@
-# Define the stages of the CI pipeline
 stages:
   - lint
 
-#Frontend
+# ---------- FRONTEND: ESLint (lint only src/) ----------
 lint_frontend:
   stage: lint
   image: node:20
   rules:
-    #run on every push, fail if the files dont exist
-    exists:
-      - frontend/package.json
-      - frontend/eslint.config.mjs
-    when: never
-    before_script:
-      - cd frontend
-      - npm ci
-    script:
-      - npx eslint . --maxwarnings=0 -f checkstyle -o eslint-report.xml
-    artifacts:
-      when: always
-      paths:
-        - frontend/eslint-report.xml
+    - exists:
+        - frontend/package.json
+        - frontend/eslint.config.mjs
+    - when: never
+  before_script:
+    - cd frontend
+    - npm ci
+  script:
+    - npx eslint src --max-warnings=0 -f checkstyle -o eslint-report.xml
+  artifacts:
+    when: always
+    paths:
+      - frontend/eslint-report.xml
+  cache:
+    key: frontend-node-modules
+    paths:
+      - frontend/node_modules/
 
-#Backend
+# ---------- BACKEND: Checkstyle ----------
 lint_backend:
   stage: lint
   image: gradle:8.10.2-jdk17
-  exists:
-    - backend/build.gradle
-    - backend/config/checkstyle/checkstyle.xml
-  when: never
+  rules:
+    - exists:
+        - backend/build.gradle
+        - backend/config/checkstyle/checkstyle.xml
+    - when: never
   before_script:
     - cd backend
+    - chmod +x gradlew || true
   script:
     - ./gradlew checkstyleMain
   artifacts:
