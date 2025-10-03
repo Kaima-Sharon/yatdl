@@ -19,7 +19,7 @@ lint_frontend:
 #Backend
 lint_backend:
   stage: lint
-  image: gradle:8.10.2-jdk17
+  image: gradle:8.10.2-jdk21
   rules:
     - exists:
         - backend/build.gradle
