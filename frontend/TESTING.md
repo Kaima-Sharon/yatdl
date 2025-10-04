@@ -17,9 +17,6 @@ npm test
 
 # Run tests with coverage report
 npm run test:coverage
-
-# Run tests once (CI mode)
-npm run test:ci
 ```
 
 ## Test Structure
@@ -41,12 +38,3 @@ Use the custom test utilities in `src/test-utils.tsx`:
 ## Coverage Goals
 
 - 30% coverage
-
-## Continuous Integration
-
-Tests run automatically on:
-- Pull request creation/updates
-- Main branch pushes
-- Manual workflow triggers
-
-All tests must pass before merging to main branch.
