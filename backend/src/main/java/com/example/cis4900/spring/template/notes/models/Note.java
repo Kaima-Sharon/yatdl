@@ -13,6 +13,8 @@ public class Note {
 
     private String text;
 
+    private String status;
+
     public Note() {
 
     }
@@ -20,6 +22,13 @@ public class Note {
     public Note(Integer id, String text) {
         this.id = id;
         this.text = text;
+        this.status = "not started";
+    }
+
+    public Note(Integer id, String text, String status) {
+        this.id = id;
+        this.text = text;
+        this.status = status;
     }
 
     public Integer getId() {
@@ -36,5 +45,13 @@ public class Note {
 
     public void setText(String text) {
         this.text = text;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
