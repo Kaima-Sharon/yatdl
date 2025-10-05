@@ -1,0 +1,32 @@
+stages:
+  - lint
+
+#Frontend
+lint_frontend:
+  stage: lint
+  image: node:20
+  rules:
+    - exists:
+        - frontend/package.json
+        - frontend/eslint.config.mjs
+  before_script:
+    - cd frontend
+    - npm ci
+  script:
+    #results are printed to stdout
+    - npx eslint src --max-warnings=0
+
+#Backend
+lint_backend:
+  stage: lint
+  image: gradle:8.10.2-jdk21
+  rules:
+    - exists:
+        - backend/build.gradle
+        - backend/config/checkstyle/checkstyle.xml
+  before_script:
+    - cd backend
+    - chmod +x gradlew || true
+  script:
+    #show violations in log output
+    - ./gradlew --no-daemon checkstyleMain

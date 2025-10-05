@@ -1,9 +1,10 @@
 import { Note } from '../types/Note';
 
 //const API_URL = process.env.NODE_ENV === 'development' ? 'http://localhost:8080/api/notes' : '/api/notes';
-const API_URL = '/api/notes';
+const apiUrl = '/api/notes';
+console.log('API_URL:', apiUrl);  // Log the API URL
 
-export const getAllNotes = async (): Promise<Note[]> => {
+export const GetAllNotes = async (): Promise<Note[]> => {
   console.log('Fetching all notes from:', `/api/notes/all`);  // Log the full endpoint
   try {
     const response = await fetch(`/api/notes/all`);
@@ -19,10 +20,10 @@ export const getAllNotes = async (): Promise<Note[]> => {
   }
 };
 
-export const getNote = async (id: number): Promise<Note> => {
-  console.log(`Fetching note with id ${id} from:`, `${API_URL}/get/${id}`);  // Log the full endpoint
+export const GetNote = async (id: number): Promise<Note> => {
+  console.log(`Fetching note with id ${id} from:`, `${apiUrl}/get/${id}`);  // Log the full endpoint
   try {
-    const response = await fetch(`${API_URL}/get/${id}`);
+    const response = await fetch(`${apiUrl}/get/${id}`);
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);
     }
@@ -34,10 +35,10 @@ export const getNote = async (id: number): Promise<Note> => {
   }
 };
 
-export const addNote = async (note: Omit<Note, 'id'>): Promise<Note> => {
-  console.log('Adding note to:', `${API_URL}/add`, note);  // Log the full endpoint and note data
+export const AddNote = async (note: Omit<Note, 'id'>): Promise<Note> => {
+  console.log('Adding note to:', `${apiUrl}/add`, note);  // Log the full endpoint and note data
   try {
-    const response = await fetch(`${API_URL}/add`, {
+    const response = await fetch(`${apiUrl}/add`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -55,10 +56,10 @@ export const addNote = async (note: Omit<Note, 'id'>): Promise<Note> => {
   }
 };
 
-export const updateNote = async (note: Note): Promise<Note> => {
-  console.log('Updating note at:', `${API_URL}/update`, note);  // Log the full endpoint and note data
+export const UpdateNote = async (note: Note): Promise<Note> => {
+  console.log('Updating note at:', `${apiUrl}/update`, note);  // Log the full endpoint and note data
   try {
-    const response = await fetch(`${API_URL}/update`, {
+    const response = await fetch(`${apiUrl}/update`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
