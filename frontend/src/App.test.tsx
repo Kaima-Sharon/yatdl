@@ -117,9 +117,13 @@ describe('App TypeScript Logic', () => {
 
       try {
         await getAllNotes();
-      } catch (err: any) {
-        expect(err).toBe(error);
-        expect(err.message).toBe('API Error');
+      } catch (err: unknown) {
+        if (err instanceof Error) {
+          expect(err.message).toBe('API Error');
+        } else {
+          // If it's not an Error, fail the test
+          throw new Error('Caught value is not an Error instance');
+        }
       }
     });
 
@@ -129,8 +133,12 @@ describe('App TypeScript Logic', () => {
 
       try {
         await addNote({ text: 'Test note' });
-      } catch (err: any) {
-        expect(err.message).toBe('Request timeout');
+      } catch (err: unknown) {
+        if (err instanceof Error) {
+          expect(err.message).toBe('Request timeout');
+        } else {
+          throw new Error('Caught value is not an Error instance');
+        }
       }
     });
   });

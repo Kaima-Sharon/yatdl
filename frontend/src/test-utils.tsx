@@ -1,30 +1,30 @@
 // Test utilities focused on TypeScript logic testing
 
 // Mock data creation utilities
-export const createMockNote = (overrides: Partial<{ id: number; text: string }> = {}): { id: number; text: string } => ({
+export const CreateMockNote = (overrides: Partial<{ id: number; text: string }> = {}): { id: number; text: string } => ({
   id: Math.floor(Math.random() * 1000),
   text: 'Test note',
   ...overrides,
 });
 
-export const createMockNotes = (count: number): { id: number; text: string }[] => 
+export const CreateMockNotes = (count: number): { id: number; text: string }[] => 
   Array.from({ length: count }, (_, index) => 
-    createMockNote({ id: index + 1, text: `Test note ${index + 1}` })
+    CreateMockNote({ id: index + 1, text: `Test note ${index + 1}` })
   );
 
 // Mock fetch responses for API testing
-export const mockFetchSuccess = (data: any) => {
+export const MockFetchSuccess = <T,>(data: T) => {
   global.fetch = jest.fn().mockResolvedValue({
     ok: true,
-    json: async () => data,
+    json: async (): Promise<T> => data,
   });
 };
 
-export const mockFetchError = (error: Error) => {
+export const MockFetchError = (error: Error) => {
   global.fetch = jest.fn().mockRejectedValue(error);
 };
 
-export const mockFetchHttpError = (status: number) => {
+export const MockFetchHttpError = (status: number) => {
   global.fetch = jest.fn().mockResolvedValue({
     ok: false,
     status,
@@ -32,25 +32,27 @@ export const mockFetchHttpError = (status: number) => {
 };
 
 // Data validation utilities
-export const validateNoteStructure = (note: any): boolean => {
+export type NoteLike = { id: number; text: string };
+
+export const ValidateNoteStructure = (note: unknown): note is NoteLike => {
   return (
     typeof note === 'object' &&
     note !== null &&
-    typeof note.id === 'number' &&
-    typeof note.text === 'string'
+    typeof (note as Record<string, unknown>).id === 'number' &&
+    typeof (note as Record<string, unknown>).text === 'string'
   );
 };
 
-export const validateNoteArray = (notes: any): boolean => {
-  return Array.isArray(notes) && notes.every(validateNoteStructure);
+export const ValidateNoteArray = (notes: unknown): notes is NoteLike[] => {
+  return Array.isArray(notes) && notes.every(ValidateNoteStructure);
 };
 
 // String processing utilities
-export const sanitizeText = (text: string): string => {
+export const SanitizeText = (text: string): string => {
   return text.trim().replace(/\s+/g, ' ');
 };
 
-export const validateTextInput = (text: string): { isValid: boolean; errors: string[] } => {
+export const ValidateTextInput = (text: string): { isValid: boolean; errors: string[] } => {
   const errors: string[] = [];
   
   if (typeof text !== 'string') {
@@ -72,33 +74,35 @@ export const validateTextInput = (text: string): { isValid: boolean; errors: str
 };
 
 // Array manipulation utilities
-export const sortNotesById = (notes: { id: number; text: string }[]): { id: number; text: string }[] => {
+export const SortNotesById = (notes: { id: number; text: string }[]): { id: number; text: string }[] => {
   return [...notes].sort((a, b) => a.id - b.id);
 };
 
-export const sortNotesByText = (notes: { id: number; text: string }[]): { id: number; text: string }[] => {
+export const SortNotesByText = (notes: { id: number; text: string }[]): { id: number; text: string }[] => {
   return [...notes].sort((a, b) => a.text.localeCompare(b.text));
 };
 
-export const filterNotesByText = (notes: { id: number; text: string }[], searchTerm: string): { id: number; text: string }[] => {
+export const FilterNotesByText = (notes: { id: number; text: string }[], searchTerm: string): { id: number; text: string }[] => {
   return notes.filter(note => 
     note.text.toLowerCase().includes(searchTerm.toLowerCase())
   );
 };
 
 // Error handling utilities
-export const createApiError = (message: string, status: number = 500): Error => {
-  const error = new Error(message);
-  (error as any).status = status;
+export interface ApiError extends Error { status: number }
+
+export const CreateApiError = (message: string, status: number = 500): ApiError => {
+  const error = new Error(message) as ApiError;
+  error.status = status;
   return error;
 };
 
-export const isApiError = (error: any): boolean => {
-  return error instanceof Error && 'status' in error;
+export const IsApiError = (error: unknown): error is ApiError => {
+  return error instanceof Error && 'status' in (error as Record<string, unknown>);
 };
 
 // Performance testing utilities
-export const measureExecutionTime = async (fn: () => Promise<any>): Promise<{ result: any; executionTime: number }> => {
+export const MeasureExecutionTime = async <T,>(fn: () => Promise<T>): Promise<{ result: T; executionTime: number }> => {
   const start = performance.now();
   const result = await fn();
   const end = performance.now();
@@ -110,7 +114,7 @@ export const measureExecutionTime = async (fn: () => Promise<any>): Promise<{ re
 };
 
 // Type checking utilities
-export const isString = (value: any): value is string => typeof value === 'string';
-export const isNumber = (value: any): value is number => typeof value === 'number';
-export const isArray = (value: any): value is any[] => Array.isArray(value);
-export const isObject = (value: any): value is object => typeof value === 'object' && value !== null;
+export const IsString = (value: unknown): value is string => typeof value === 'string';
+export const IsNumber = (value: unknown): value is number => typeof value === 'number';
+export const IsArray = (value: unknown): value is unknown[] => Array.isArray(value);
+export const IsObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
