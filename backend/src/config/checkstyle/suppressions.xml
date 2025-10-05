@@ -9,7 +9,7 @@
   <suppress files="src/test/java/.*" checks="FinalLocalVariable"/>
   <suppress files="src/test/java/.*" checks="AvoidStarImport"/>
   <suppress files="src/test/java/.*" checks="ImportOrder"/>
-
+  
   <!-- Mute formatting if any code is generated -->
   <suppress files="src/generated/.*" checks=".*"/>
 
