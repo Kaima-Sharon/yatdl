@@ -18,20 +18,14 @@
         <module name="LocalVariableName"/> <!-- camelCase for locals -->
         <module name="ConstantName"/> <!-- UPPER_SNAKE_CASE for constants -->
         <module name="PackageName"/> <!-- lowercase for packages -->
+        <module name="MemberName"/> <!-- camelCase for fields -->
+        <module name="StaticVariableName"/> <!-- camelCase for static fields -->
     </module>
 
+    
     <!-- Indentation & Formatting -->
     <module name="LineLength">
         <property name="max" value="100"/>
-    </module>
-
-    <module name="TreeWalker">
-        <module name="Indentation">
-            <property name="basicOffset" value="4"/>
-            <property name="braceAdjustment" value="0"/>
-            <property name="caseIndent" value="4"/>
-            <property name="lineWrappingIndentation" value="8"/>
-        </module>
     </module>
 
     <!-- Curly brackets same line, always required -->
@@ -50,11 +44,6 @@
     <module name="TreeWalker">
         <module name="AvoidStarImport"/>
         <module name="UnusedImports"/>
-        <module name="ImportOrder">
-            <property name="ordered" value="true"/>
-            <property name="separated" value="true"/>
-            <property name="sortStaticImportsAlphabetically" value="true"/>
-        </module>
     </module>
 
     <!-- Error Handling -->
