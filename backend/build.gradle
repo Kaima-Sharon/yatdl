@@ -57,22 +57,61 @@ dependencies {
     runtimeOnly 'mysql:mysql-connector-java:8.0.11'
     runtimeOnly 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.mockito:mockito-core:3.11.2' // Adding Mockito dependency for testing
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1' // Adding JUnit 5 dependency for testing
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1' // Adding JUnit 5 engine for testing
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testImplementation 'org.mockito:mockito-core:3.11.2' // Adding Mockito dependency for testing
+        testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1' // Adding JUnit 5 dependency for testing
+        testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1' // Adding JUnit 5 engine for testing
 }
 
 test {
     useJUnitPlatform()
     finalizedBy jacocoTestReport // report is always generated after tests run
-
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
 }
- jacocoTestReport {
+
+jacocoTestReport {
     dependsOn test // tests are required to run before generating the report
     reports {
+        xml.required = true
+        html.required = true
         csv.required = true
+    }
+    
+    // Coverage thresholds similar to frontend (30% for statements)
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                '**/TemplateApplication.class',
+                '**/config/**',
+                '**/dto/**',
+                '**/exception/**'
+            ])
+        }))
+    }
+}
 
-     }
+// Coverage verification task
+jacocoTestCoverageVerification {
+    dependsOn jacocoTestReport
+    violationRules {
+        rule {
+            limit {
+                minimum = 0.30 // 30% coverage threshold for statements
+            }
+        }
+        rule {
+            element = 'CLASS'
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.20 // 20% coverage threshold for classes
+            }
+        }
+    }
+}
 
- }
+// Make sure coverage verification runs after tests
+check.dependsOn jacocoTestCoverageVerification
