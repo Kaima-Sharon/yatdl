@@ -66,11 +66,26 @@ export const UpdateNote = async (note: Note): Promise<Note> => {
       },
       body: JSON.stringify(note),
     });
+    console.log('Update response status:', response.status);
+
+    // Get the raw response text first
+    const responseText = await response.text();
+    console.log('Raw response text:', responseText);
+
     if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
+      console.error('Update failed with response:', responseText);
+      throw new Error(`HTTP error! Status: ${response.status}, Message: ${responseText}`);
     }
-    const data = await response.json();
-    return data;
+
+    // Try to parse as JSON
+    try {
+      const data = JSON.parse(responseText);
+      console.log('Update successful:', data);
+      return data;
+    } catch (parseError) {
+      console.error('Failed to parse response as JSON:', parseError);
+      throw new Error(`Invalid JSON response: ${responseText}`);
+    }
   } catch (error) {
     console.error('Error updating note:', error);
     throw error;

@@ -10,8 +10,13 @@ const AddNote: React.FC<AddNoteProps> = ({ onAdd }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!text.trim()) return;
-    await onAdd(text);
-    setText('');
+    try {
+      await onAdd(text);
+      setText('');
+    } catch (error) {
+      console.error('Error adding note:', error);
+      alert('Failed to add note. Please try again.');
+    }
   };
 
   return (

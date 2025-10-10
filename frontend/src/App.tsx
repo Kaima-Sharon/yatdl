@@ -18,8 +18,13 @@ const App: React.FC = () => {
   }, []);
 
   const handleAddNote = async (text: string) => {
-    const newNote = await AddNote({ text });
+    const newNote = await AddNote({ text, status: 'not started' });
     setNotes((prev) => [...prev, newNote]); // update immediately
+  };
+
+  const handleNoteUpdate = async () => {
+    const fetched = await GetAllNotes();
+    setNotes(fetched);
   };
 
   return (
@@ -28,7 +33,7 @@ const App: React.FC = () => {
       <Instructions />     {/* used to show instructions on startup */}
       <DateDisplay />
       <AddNote onAdd={handleAddNote} />
-      <NoteList notes={notes} />
+      <NoteList notes={notes} onNoteUpdate={handleNoteUpdate} />
     </div>
   );
 };

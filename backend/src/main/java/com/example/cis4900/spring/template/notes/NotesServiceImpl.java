@@ -28,11 +28,11 @@ public class NotesServiceImpl implements NotesService {
     @Override
     public Note updateNote(Note updatedNote) {
         try {
-            notesDao.save(updatedNote);
+            return notesDao.save(updatedNote);
         } catch (Exception exception) {
             exception.printStackTrace();
+            return null;
         }
-        return null;
     }
 
     @Override
