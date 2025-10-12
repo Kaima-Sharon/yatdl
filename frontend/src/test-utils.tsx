@@ -98,7 +98,7 @@ export const CreateApiError = (message: string, status: number = 500): ApiError 
 };
 
 export const IsApiError = (error: unknown): error is ApiError => {
-  return error instanceof Error && 'status' in (error as Record<string, unknown>);
+  return error instanceof Error && 'status' in (error as unknown as Record<string, unknown>);
 };
 
 // Performance testing utilities

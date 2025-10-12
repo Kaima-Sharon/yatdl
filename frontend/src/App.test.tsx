@@ -1,9 +1,9 @@
-import { getAllNotes, addNote } from './services/noteService';
+import { GetAllNotes, AddNote } from './services/noteService';
 
 // Mock the note service
 jest.mock('./services/noteService', () => ({
-  getAllNotes: jest.fn(),
-  addNote: jest.fn(),
+  GetAllNotes: jest.fn(),
+  AddNote: jest.fn(),
 }));
 
 describe('App TypeScript Logic', () => {
@@ -18,28 +18,28 @@ describe('App TypeScript Logic', () => {
         { id: 2, text: 'Test note 2' },
       ];
 
-      (getAllNotes as jest.Mock).mockResolvedValueOnce(mockNotes);
+      (GetAllNotes as jest.Mock).mockResolvedValueOnce(mockNotes);
 
-      const result = await getAllNotes();
+      const result = await GetAllNotes();
       expect(result).toEqual(mockNotes);
-      expect(getAllNotes).toHaveBeenCalledTimes(1);
+      expect(GetAllNotes).toHaveBeenCalledTimes(1);
     });
 
     it('should handle note addition logic', async () => {
-      const newNote = { text: 'New note' };
+      const newNote = { text: 'New note', status: '' };
       const createdNote = { id: 3, text: 'New note' };
 
-      (addNote as jest.Mock).mockResolvedValueOnce(createdNote);
+      (AddNote as jest.Mock).mockResolvedValueOnce(createdNote);
 
-      const result = await addNote(newNote);
+      const result = await AddNote(newNote);
       expect(result).toEqual(createdNote);
-      expect(addNote).toHaveBeenCalledWith(newNote);
+      expect(AddNote).toHaveBeenCalledWith(newNote);
     });
 
     it('should handle empty notes array', async () => {
-      (getAllNotes as jest.Mock).mockResolvedValueOnce([]);
+      (GetAllNotes as jest.Mock).mockResolvedValueOnce([]);
 
-      const result = await getAllNotes();
+      const result = await GetAllNotes();
       expect(result).toEqual([]);
       expect(Array.isArray(result)).toBe(true);
     });
@@ -113,10 +113,10 @@ describe('App TypeScript Logic', () => {
   describe('Error Handling Logic', () => {
     it('should handle API errors gracefully', async () => {
       const error = new Error('API Error');
-      (getAllNotes as jest.Mock).mockRejectedValueOnce(error);
+      (GetAllNotes as jest.Mock).mockRejectedValueOnce(error);
 
       try {
-        await getAllNotes();
+        await GetAllNotes();
       } catch (err: unknown) {
         if (err instanceof Error) {
           expect(err.message).toBe('API Error');
@@ -129,10 +129,10 @@ describe('App TypeScript Logic', () => {
 
     it('should handle network timeout logic', async () => {
       const timeoutError = new Error('Request timeout');
-      (addNote as jest.Mock).mockRejectedValueOnce(timeoutError);
+      (AddNote as jest.Mock).mockRejectedValueOnce(timeoutError);
 
       try {
-        await addNote({ text: 'Test note' });
+        await AddNote({ text: 'Test note', status: '' });
       } catch (err: unknown) {
         if (err instanceof Error) {
           expect(err.message).toBe('Request timeout');

@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+yarn.lock # keep only the one you actually use below
+pnpm-lock.yaml # keep only one lockfile
+.git
+.gitignore
+dist
+build

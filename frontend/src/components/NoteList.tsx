@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Note } from '../types/Note';
-import { updateNote } from '../services/noteService';
+import { UpdateNote } from '../services/noteService';
 
 interface NoteListProps {
   notes: Note[];
@@ -19,7 +19,7 @@ const NoteList: React.FC<NoteListProps> = ({ notes, onNoteUpdate }) => {
         status: newStatus
       };
       console.log('Sending update:', updatedNote);
-      await updateNote(updatedNote);
+      await UpdateNote(updatedNote);
       onNoteUpdate();
     } catch (error) {
       console.error('Error updating note status:', error);
