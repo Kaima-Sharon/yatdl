@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import AddNote from './components/AddNote';
+import AddNoteSpr2 from './components/AddNote';
 import NoteList from './components/NoteList';
 import Instructions from './components/Instructions';
 import { GetAllNotes, AddNote } from './services/noteService';
@@ -32,7 +32,7 @@ const App: React.FC = () => {
       <h1>TODO Notes Application</h1>
       <Instructions />     {/* used to show instructions on startup */}
       <DateDisplay />
-      <AddNote onAdd={handleAddNote} />
+      <AddNoteSpr2 onAdd={handleAddNote} />
       <NoteList notes={notes} onNoteUpdate={handleNoteUpdate} />
     </div>
   );

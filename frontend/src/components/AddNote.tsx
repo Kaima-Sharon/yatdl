@@ -4,7 +4,7 @@ interface AddNoteProps {
   onAdd: (text: string) => void;
 }
 
-const AddNote: React.FC<AddNoteProps> = ({ onAdd }) => {
+const AddNoteSpr2: React.FC<AddNoteProps> = ({ onAdd }) => {
   const [text, setText] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,4 +30,4 @@ const AddNote: React.FC<AddNoteProps> = ({ onAdd }) => {
   );
 };
 
-export default AddNote;
+export default AddNoteSpr2;
