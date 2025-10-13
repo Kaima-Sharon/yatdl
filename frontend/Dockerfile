@@ -17,4 +17,5 @@ COPY . .
 EXPOSE 3000
 
 # Define the command to run the app using react-scripts
-CMD ["npm", "start"]
+# Set HOST to 0.0.0.0 to allow connections from other containers
+CMD ["sh", "-c", "HOST=0.0.0.0 npm start"]
